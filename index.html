@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italiana&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#21131b;
+  --night:#1b0f16;
   --wine:#492532;
   --oxblood:#663847;
   --garnet:#895664;
@@ -22,17 +22,21 @@
   --text:#f5ece3;
   --muted:#c9b4aa;
 
+  /* Snappy motion curves */
+  --ease-fly:cubic-bezier(.16,1,.3,1);
+  --ease-glide:cubic-bezier(.22,1,.36,1);
+
   /* Per-chapter theme tokens */
   --ch-accent:#c5a36f;
-  --ch-soft:rgba(197,163,111,.45);
+  --ch-soft:rgba(197,163,111,.42);
   --ch-glow:rgba(137,86,100,.24);
-  --ch-card:#2c1822;
   --ch-motif:"♡";
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
 body{
   margin:0;
+  max-width:100%;
   background:var(--night);
   color:var(--text);
   font-family:"DM Sans",sans-serif;
@@ -45,55 +49,119 @@ button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 ::selection{background:var(--gold);color:var(--night)}
 
+/* Scroll progress hairline */
+.read-progress{
+  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:85;
+  transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--rose),var(--gold),var(--copper));
+  pointer-events:none;
+}
+
 .noise{
-  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.06;
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
 }
 
-/* HERO */
+/* HERO COVER PAGE */
 .hero{
   min-height:100svh;position:relative;display:flex;align-items:flex-end;
-  overflow:hidden;isolation:isolate;padding:0 9vw 12vh;background:#241018;
+  overflow:hidden;isolation:isolate;padding:0 8vw 10vh;background:#1e0d15;
 }
 .hero-bg{
-  position:absolute;inset:0;z-index:-3;
-  background:url("Archives/images/78.jpg") center 20%/cover no-repeat;
-  transform:scale(1.03);animation:heroPan 28s ease-in-out infinite alternate;
+  position:absolute;inset:-6%;z-index:-3;
+  background:url("images/78.jpg") center 20%/cover no-repeat;
+  animation:heroDrift 18s var(--ease-glide) infinite alternate;
 }
 .hero:before{
   content:"";position:absolute;inset:0;z-index:-2;
-  background:linear-gradient(90deg,rgba(25,7,15,.82),rgba(35,12,22,.32) 60%,rgba(25,7,15,.35)),
-             linear-gradient(0deg,rgba(23,7,14,.9),rgba(35,13,23,.06) 72%);
+  background:
+    radial-gradient(circle at 76% 24%,rgba(197,163,111,.16),transparent 46%),
+    linear-gradient(90deg,rgba(20,6,12,.88),rgba(32,10,20,.32) 64%,rgba(20,6,12,.42)),
+    linear-gradient(0deg,rgba(18,5,11,.94),rgba(32,12,21,.06) 72%);
 }
 .hero:after{
-  content:"";position:absolute;inset:20px;border:1px solid rgba(224,197,160,.34);
+  content:"";position:absolute;inset:18px;
+  border:1px solid rgba(224,197,160,.34);
   z-index:-1;pointer-events:none;
 }
-@keyframes heroPan{to{transform:scale(1.1) translate3d(-1%,-1%,0)}}
-.hero-content{max-width:900px;position:relative}
+@keyframes heroDrift{
+  0%{transform:scale(1.03) translate3d(0,0,0)}
+  100%{transform:scale(1.08) translate3d(-1%,-0.8%,0)}
+}
+.hero-top-meta{
+  position:absolute;top:clamp(32px,5vh,54px);left:8vw;right:8vw;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:#ead4c3;
+  opacity:0;transform:translate3d(0,-18px,0);
+  animation:heroFlyIn .55s var(--ease-fly) .04s forwards;
+}
+.hero-top-meta span:last-child{color:var(--gold)}
+
+.hero-content{max-width:900px;position:relative;z-index:2}
+.hero-content .eyebrow,
+.hero-content .hero-title,
+.hero-content .hero-subtitle,
+.hero-content .hero-cta-row{
+  opacity:0;transform:translate3d(-32px,18px,0);
+  animation:heroFlyIn .6s var(--ease-fly) forwards;
+}
+.hero-content .hero-title{animation-delay:.08s}
+.hero-content .hero-subtitle{animation-delay:.14s}
+.hero-content .hero-cta-row{animation-delay:.2s}
+
+@keyframes heroFlyIn{
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
 .eyebrow{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:#ead1bd}
 .hero-title{
-  font:400 clamp(56px,8.5vw,116px)/.86 "Cormorant Garamond",serif;
-  letter-spacing:-.035em;margin:18px 0 0;color:#fff6ef;
+  font:400 clamp(56px,8.6vw,118px)/.85 "Cormorant Garamond",serif;
+  letter-spacing:-.035em;margin:14px 0 0;color:#fff6ef;
+  text-shadow:0 12px 36px rgba(0,0,0,.45);
 }
-.hero-title em{font:italic 400 .86em "Cormorant Garamond",serif;color:#e6c5b2}
+.hero-title em{font:italic 400 .86em "Cormorant Garamond",serif;color:#e9c7b4}
+.hero-subtitle{
+  font:italic 400 clamp(17px,1.7vw,22px)/1.45 "Cormorant Garamond",serif;
+  color:#ebd7ca;max-width:460px;margin:16px 0 0;
+}
+.hero-cta-row{display:flex;align-items:center;gap:22px;margin-top:24px;flex-wrap:wrap}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:11px 22px;
+  border:1px solid rgba(226,195,152,.55);
+  background:rgba(27,15,22,.82);
+  color:#fff4ea;text-decoration:none;
+  font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;
+  transition:transform .2s var(--ease-fly),background .2s ease,border-color .2s ease;
+}
+.hero-btn:hover{transform:translate3d(0,-2px,0);background:rgba(197,163,111,.22);border-color:var(--gold)}
+.hero-line-accent{width:72px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+
 .hero-scroll{
   position:absolute;right:6vw;bottom:9vh;display:flex;align-items:center;gap:14px;
   writing-mode:vertical-rl;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#e2c9b6;
+  opacity:0;animation:heroFlyIn .6s var(--ease-fly) .24s forwards;
 }
 .hero-scroll:after{
   content:"";height:64px;width:1px;background:linear-gradient(var(--gold),transparent);
-  animation:scrollPulse 2s infinite;
+  animation:scrollPulse 1.8s var(--ease-glide) infinite;
 }
-@keyframes scrollPulse{50%{transform:scaleY(.55);transform-origin:top;opacity:.45}}
+@keyframes scrollPulse{
+  0%,100%{transform:scaleY(1);transform-origin:top;opacity:.85}
+  50%{transform:scaleY(.48);transform-origin:top;opacity:.38}
+}
 
 /* INTRO FOLIO */
 .intro-chapel{
-  padding:clamp(60px,8vw,110px) 6vw;
+  padding:clamp(64px,8vw,112px) 6vw;
   background:radial-gradient(ellipse at 50% 45%,#fffaf6 0%,#f4e9e2 60%,#eadbd2 100%);
   color:#55313a;
 }
-.folio-shell{max-width:1040px;margin:auto;padding:clamp(34px,5vw,60px) 24px;text-align:center}
+.folio-shell{
+  max-width:1040px;margin:auto;padding:clamp(34px,5vw,60px) 24px;text-align:center;
+  opacity:0;transform:translate3d(0,40px,0) scale(.98);
+  transition:opacity .45s var(--ease-glide),transform .55s var(--ease-fly);
+}
+.folio-shell.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .folio-topline{
   display:flex;justify-content:center;align-items:center;gap:14px;
   font:600 8px "DM Sans",sans-serif;letter-spacing:.22em;color:#94716c;
@@ -118,7 +186,9 @@ img{display:block;max-width:100%}
   background:linear-gradient(100deg,#dfc2b8,#f5e9df 50%,#dfc2b8);
   color:#86535d;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
   font:600 8px "DM Sans",sans-serif;letter-spacing:.22em;
+  transition:transform .2s var(--ease-fly);
 }
+.folio-ribbon:hover{transform:scale(1.025)}
 .folio-ribbon span{font:400 18px "Cormorant Garamond",serif;color:#ad777b}
 .folio-bottom{
   display:flex;align-items:center;justify-content:center;gap:14px;
@@ -142,80 +212,90 @@ img{display:block;max-width:100%}
 }
 .timeline-head p{font:italic 20px/1.45 "Cormorant Garamond",serif;color:#cbb5aa;margin:0}
 
-.episodes{max-width:1220px;margin:auto;display:flex;flex-direction:column;gap:clamp(68px,8vw,108px)}
+.episodes{max-width:1220px;margin:auto;display:flex;flex-direction:column;gap:clamp(64px,7.5vw,100px)}
 .episode{
   width:46%;cursor:pointer;outline:none;
-  opacity:0;transform:translateY(32px);
-  transition:opacity .75s ease,transform .85s cubic-bezier(.2,.8,.2,1);
+  opacity:0;
+  transition:opacity .42s var(--ease-glide),transform .55s var(--ease-fly);
 }
-.episode.in{opacity:1;transform:translateY(0)}
+.episode.from-left{transform:translate3d(-36vw,0,0)}
+.episode.from-right{transform:translate3d(36vw,0,0)}
+.episode.in{opacity:1;transform:translate3d(0,0,0)}
+.episode.in:hover,.episode.in:focus-visible{transform:translate3d(0,-5px,0)}
 .episode:nth-child(even){align-self:flex-end}
 .episode:nth-child(odd){align-self:flex-start}
 
+/* Full-bleed timeline frame shapes */
 .episode-visual{
-  position:relative;overflow:hidden;background:#f4ece4;
-  padding:9px;border:1px solid rgba(197,163,111,.6);
-  box-shadow:0 18px 44px rgba(0,0,0,.28);
-  transition:transform .45s ease,box-shadow .45s ease;
+  position:relative;overflow:hidden;
+  border:1.5px solid rgba(197,163,111,.62);
+  box-shadow:0 16px 36px rgba(0,0,0,.35);
+  transition:transform .25s var(--ease-fly),border-color .2s ease;
 }
 .episode:hover .episode-visual,.episode:focus-visible .episode-visual{
-  transform:translateY(-4px);box-shadow:0 24px 54px rgba(0,0,0,.38);
+  transform:translate3d(0,-4px,0) scale(1.015);
+  border-color:rgba(230,198,146,.98);
 }
 .episode-visual img{
-  width:100%;height:clamp(270px,34vw,430px);
+  width:100%;height:clamp(280px,35vw,440px);
   object-fit:cover;object-position:center 18%;
-  transition:transform .8s ease;
+  transition:transform .4s var(--ease-fly);
 }
-.episode:hover .episode-visual img{transform:scale(1.025)}
+.episode:hover .episode-visual img{transform:scale(1.045)}
 
-/* Curved frame styles on timeline cards */
-.episode:nth-child(4n+1) .episode-visual,
-.episode:nth-child(4n+1) .episode-visual img{border-radius:110px 110px 24px 24px}
+.episode:nth-child(4n+1) .episode-visual{border-radius:120px 120px 24px 24px}
+.episode:nth-child(4n+2) .episode-visual{border-radius:42px}
+.episode:nth-child(4n+3) .episode-visual{border-radius:72px 20px 72px 20px}
+.episode:nth-child(4n) .episode-visual{border-radius:20px 72px 20px 72px}
 
-.episode:nth-child(4n+2) .episode-visual,
-.episode:nth-child(4n+2) .episode-visual img{border-radius:42px}
-
-.episode:nth-child(4n+3) .episode-visual{
-  padding:12px;border-radius:68px 20px 68px 20px;
-}
-.episode:nth-child(4n+3) .episode-visual img{border-radius:58px 14px 58px 14px}
-
-.episode:nth-child(4n) .episode-visual{border-radius:20px 68px 20px 68px}
-.episode:nth-child(4n) .episode-visual img{border-radius:14px 58px 14px 58px}
-
-.episode-pair{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
-.episode-pair img{height:clamp(230px,28vw,360px)}
+.episode-pair{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;background:rgba(197,163,111,.35)}
+.episode-pair img{height:clamp(240px,29vw,370px)}
 
 .episode-cover-caption{
-  display:block;margin-top:9px;padding:0 4px 2px;
-  color:#5b3842;font:italic 15px/1.25 "Cormorant Garamond",serif;
+  position:absolute;left:0;right:0;bottom:0;
+  padding:22px 18px 12px;
+  background:linear-gradient(0deg,rgba(20,7,13,.84),rgba(20,7,13,0));
+  color:#f6eae0;font:italic 15px/1.25 "Cormorant Garamond",serif;
+  transition:transform .25s var(--ease-fly);
 }
+.episode:hover .episode-cover-caption{transform:translate3d(0,-2px,0)}
 
 .episode-info{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:15px 2px 0;border-top:1px solid rgba(197,163,111,.35);margin-top:12px;
+  transition:border-color .2s ease;
 }
+.episode:hover .episode-info{border-color:rgba(224,197,160,.7)}
 .episode-heading{display:flex;align-items:baseline;gap:12px;min-width:0}
 .episode-index{font:italic 17px/1 "Cormorant Garamond",serif;color:var(--gold);flex:none}
 .episode-title{
   font:400 clamp(27px,3.3vw,40px)/1.05 "Cormorant Garamond",serif;
   margin:0;color:var(--ivory);
+  transition:transform .25s var(--ease-fly),color .2s ease;
 }
+.episode:hover .episode-title{transform:translate3d(4px,0,0);color:#fff6ee}
 .episode-enter{
   width:34px;height:34px;border-bottom:1px solid var(--gold);
   display:grid;place-items:center;color:#e4c5aa;font-size:18px;flex:none;
-  transition:transform .3s ease;
+  transition:transform .25s var(--ease-fly),color .2s ease;
 }
-.episode:hover .episode-enter{transform:translate(3px,-3px)}
+.episode:hover .episode-enter{transform:translate3d(4px,-4px,0);color:#fff2e4}
 
 .one-night-interlude{
-  width:min(620px,78%);align-self:center;margin:4px auto;
-  padding:12px 12px 42px;background:#f8f0e8;border-radius:42px;
-  box-shadow:0 20px 50px rgba(0,0,0,.26);
+  width:min(620px,84%);align-self:center;margin:4px auto;
+  overflow:hidden;border-radius:42px;
+  border:1.5px solid rgba(197,163,111,.55);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+  opacity:0;transform:translate3d(0,42px,0) scale(.97);
+  transition:opacity .45s var(--ease-glide),transform .55s var(--ease-fly);
 }
-.one-night-interlude img{width:100%;max-height:68vh;object-fit:cover;object-position:center 20%;border-radius:34px}
+.one-night-interlude.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.one-night-interlude.in:hover{transform:translate3d(0,-4px,0) scale(1.01)}
+.one-night-interlude img{width:100%;max-height:68vh;object-fit:cover;object-position:center 20%;transition:transform .4s var(--ease-fly)}
+.one-night-interlude:hover img{transform:scale(1.03)}
 .one-night-interlude figcaption{
-  margin-top:12px;text-align:center;color:#76545b;
+  padding:12px 18px 16px;text-align:center;color:#f4e6db;
+  background:rgba(28,14,22,.92);
   font:italic 22px "Cormorant Garamond",serif;
 }
 
@@ -235,250 +315,282 @@ img{display:block;max-width:100%}
   border:1px solid rgba(166,125,103,.48);
   outline:1px solid rgba(196,163,111,.32);outline-offset:7px;
   background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(250,241,233,.65));
-  box-shadow:0 24px 60px rgba(77,44,48,.08);
+  box-shadow:0 18px 44px rgba(77,44,48,.08);
+  opacity:0;transform:translate3d(0,36px,0) scale(.98);
+  transition:opacity .45s var(--ease-glide),transform .55s var(--ease-fly);
 }
+.wish-card.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .wish-heart{font:italic 15px "Cormorant Garamond",serif;letter-spacing:.18em;color:#a77b70;margin-bottom:16px}
 .wish-folio .eyebrow{color:#a36f72;letter-spacing:.16em}
 .wish-folio h2{font:400 clamp(39px,5vw,62px)/1.02 "Cormorant Garamond",serif;max-width:760px;margin:18px auto;color:#56333d}
 .wish-folio p{font:italic 21px/1.58 "Cormorant Garamond",serif;color:#806766;max-width:720px;margin:20px auto}
 .wish-sign{font:600 8px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#986b70;margin-top:28px}
-footer{background:#21131b;color:#c5a998;padding:24px;text-align:center;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
 
 /* CHAPTER VIEWER */
 .film{
-  position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;
-  overscroll-behavior:contain;background:#21131b;color:#f5ece3;
+  position:fixed;inset:0;z-index:40;display:none;
+  width:100%;max-width:100%;
+  overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;background:#1b0f16;color:#f5ece3;
 }
-.film.active{display:block;animation:filmOpen .45s ease}
-@keyframes filmOpen{from{opacity:0}to{opacity:1}}
+.film.active{display:block;animation:filmFadeIn .16s var(--ease-glide)}
+@keyframes filmFadeIn{from{opacity:0}to{opacity:1}}
 
 .film-nav{
   position:sticky;top:0;z-index:10;padding:14px 6vw;
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(33,19,27,.94);color:#f0e5da;backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(27,15,22,.96);color:#f0e5da;
   border-bottom:1px solid var(--ch-soft);
 }
 .film-nav-note{font:italic 16px "Cormorant Garamond",serif;color:var(--ch-accent)}
 .film-close{
   border:0;border-bottom:1px solid var(--ch-soft);padding:8px 2px;
   background:transparent;color:#f1dfd3;font-size:8px;letter-spacing:.15em;
-  text-transform:uppercase;cursor:pointer;
+  text-transform:uppercase;cursor:pointer;flex:none;
+  transition:color .2s ease,border-color .2s ease,transform .2s var(--ease-fly);
 }
-.film-close:hover{color:var(--ch-accent);border-color:var(--ch-accent)}
+.film-close:hover{color:var(--ch-accent);border-color:var(--ch-accent);transform:translate3d(2px,0,0)}
 
-/* Chapter opening cover */
+/* Chapter Header + Main Chapter Image (Fast Horizontal Split from Chapter Name + Smooth Reveal + Zoom) */
 .film-hero{
   position:relative;isolation:isolate;overflow:hidden;
-  min-height:clamp(390px,60vh,660px);padding:7vh 8vw 6vh;
+  min-height:clamp(420px,64vh,700px);padding:7vh 8vw 6vh;
   display:flex;align-items:flex-end;
-  background-color:#241119;
-  background-image:
-    linear-gradient(90deg,rgba(26,9,17,.82),rgba(36,14,24,.28) 68%),
-    linear-gradient(0deg,rgba(22,8,15,.88),rgba(22,8,15,.08) 72%),
-    var(--filmcover);
-  background-position:center,center,center 18%;
-  background-size:cover,cover,cover;
-  background-repeat:no-repeat;
+  background-color:#220f17;
 }
-.film-hero > div{position:relative;z-index:2;max-width:740px}
+.film-hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background-position:center 18%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transform-origin:left 68%;
+}
+.film-hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(20,7,14,.78),rgba(30,11,20,.24) 65%,rgba(20,7,14,.26)),
+    linear-gradient(0deg,rgba(18,6,12,.86),rgba(18,6,12,.08) 70%);
+}
+.film-hero-bg.split-zoom-reveal{
+  animation:chapterMainImgSplitZoom .42s var(--ease-fly) both;
+}
+@keyframes chapterMainImgSplitZoom{
+  0%{
+    opacity:.25;
+    clip-path:inset(68% 0% 32% 0%);
+    transform:scale(1.12);
+  }
+  55%{
+    opacity:1;
+    clip-path:inset(0% 0% 0% 0%);
+  }
+  100%{
+    opacity:1;
+    clip-path:inset(0% 0% 0% 0%);
+    transform:scale(1.015);
+  }
+}
+.film-hero > div:not(.film-hero-bg){position:relative;z-index:2;max-width:740px}
 .film-hero .eyebrow{font-size:8px;letter-spacing:.23em;color:var(--ch-accent);margin-bottom:12px}
 .film-title{
   font:400 clamp(38px,5.5vw,68px)/.98 "Cormorant Garamond",serif;
   letter-spacing:-.02em;margin:0 0 12px;color:#fff4e9;
+  text-shadow:0 8px 28px rgba(0,0,0,.55);
 }
 .film-title:after{content:"";display:block;width:48px;height:1px;background:var(--ch-accent);margin-top:16px}
-.film-desc{font:italic 19px/1.45 "Cormorant Garamond",serif;color:#f0ddd1;max-width:540px;margin:0}
+.film-desc{
+  font:italic 19px/1.45 "Cormorant Garamond",serif;color:#f0ddd1;max-width:540px;margin:0;
+  text-shadow:0 6px 20px rgba(0,0,0,.5);
+}
 .film-cover-caption{
   position:absolute;z-index:3;top:clamp(22px,4.5vh,48px);right:clamp(22px,5vw,64px);
   max-width:38%;padding-bottom:5px;border-bottom:1px solid var(--ch-soft);
   color:#f4e7dc;font:italic 16px/1.25 "Cormorant Garamond",serif;text-align:right;
+  text-shadow:0 4px 14px rgba(0,0,0,.5);
 }
 
 .film-body{
   position:relative;overflow:hidden;
-  padding:32px clamp(16px,4vw,56px) 68px;max-width:1280px;margin:auto;
+  width:100%;max-width:1280px;margin:0 auto;
+  padding:32px clamp(14px,3.5vw,56px) 72px;
   background:
     radial-gradient(circle at 12% 18%,var(--ch-glow),transparent 42%),
     radial-gradient(circle at 88% 72%,var(--ch-glow),transparent 46%),
-    #21131b;
+    #1b0f16;
 }
 .film-body::before{
   content:var(--ch-motif);
-  position:fixed;right:4vw;bottom:6vh;
+  position:absolute;right:4vw;bottom:6vh;
   font:400 clamp(140px,18vw,240px)/1 "Cormorant Garamond",serif;
   color:var(--ch-accent);opacity:.06;pointer-events:none;z-index:0;
 }
 .film-body > *{position:relative;z-index:1}
 
 .film-intro{
-  max-width:780px;margin:0 auto 34px;padding:16px 24px 20px;text-align:center;
+  max-width:780px;margin:0 auto 38px;padding:16px 24px 20px;text-align:center;
   border-top:1px solid var(--ch-soft);border-bottom:1px solid var(--ch-soft);
 }
 .film-intro p{font:italic 20px/1.55 "Cormorant Garamond",serif;color:#e7d5ca;margin:0}
 
-/* Chapter layout modes */
+/* Chapter layout modes — always balanced & centered without right drift */
 .film-reel{
   width:100%;max-width:1160px;margin:0 auto;
-  display:flex;flex-direction:column;gap:clamp(34px,4vw,52px);
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(34px,4vw,52px);
 }
 .film-reel.layout-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(32px,3.8vw,48px) clamp(24px,3.2vw,42px);
   align-items:start;
+  justify-items:center;
 }
-.film-reel.layout-stagger .reel-shot:nth-child(odd){
-  align-self:flex-start;
-}
-.film-reel.layout-stagger .reel-shot:nth-child(even){
-  align-self:flex-end;
+.film-reel.layout-stagger .reel-shot{
+  width:min(100%,660px);
+  margin-inline:auto;
 }
 .film-reel.layout-portrait .reel-shot{
-  align-items:center;
+  width:min(100%,540px);
+  margin-inline:auto;
 }
 
+/* Full-bleed shot container */
 .reel-shot{
   position:relative;
   display:flex;flex-direction:column;align-items:center;
-  padding:20px clamp(16px,2.4vw,30px) 18px;
-  background:linear-gradient(155deg,rgba(255,246,238,.035),rgba(255,246,238,.01));
-  border-left:1px solid var(--ch-soft);
-  border-bottom:1px solid rgba(255,246,238,.08);
-  border-radius:0 0 28px 0;
-  opacity:0;transform:translateY(22px);
-  transition:opacity .65s ease,transform .75s cubic-bezier(.2,.8,.2,1);
+  width:100%;max-width:100%;min-width:0;
+  margin-inline:auto;
+  opacity:0;transform:translate3d(0,18px,0);
+  transition:opacity .38s var(--ease-glide),transform .48s var(--ease-fly);
 }
-.reel-shot:nth-child(even){
-  border-left:0;
-  border-right:1px solid var(--ch-soft);
-  border-radius:0 0 0 28px;
+.reel-shot.show{
+  opacity:1;
+  transform:translate3d(0,0,0);
 }
-.reel-shot.show{opacity:1;transform:none}
+.reel-shot.show:hover{
+  transform:translate3d(0,-4px,0);
+}
 
-/* Snug curved frame: hugs the photo's actual width & height with zero gap */
+/* Full-bleed framed photo with zero cropping */
 .reel-shot .image-wrap{
   position:relative;
-  display:inline-flex;align-items:center;justify-content:center;
-  width:fit-content;max-width:100%;
-  padding:6px;
+  width:100%;
+  max-width:640px;
+  margin-inline:auto;
   overflow:hidden;
-  background:var(--ch-card);
+  background:rgba(16,8,13,.65);
   border:1.5px solid var(--ch-accent);
-  box-shadow:0 18px 42px rgba(0,0,0,.38);
-  transition:border-color .35s ease,box-shadow .35s ease;
+  box-shadow:0 16px 36px rgba(0,0,0,.38);
+  transition:border-color .2s ease,transform .25s var(--ease-fly);
 }
 .reel-shot:hover .image-wrap{
   border-color:#fff1e4;
-  box-shadow:0 22px 48px rgba(0,0,0,.46);
+  transform:translate3d(0,-3px,0) scale(1.012);
 }
 .reel-shot img{
   display:block;
-  width:auto;height:auto;
-  max-width:100%;
-  max-height:76vh;
+  width:100%;
+  height:auto;
+  max-height:none;
   object-fit:contain;
+  transition:transform .4s var(--ease-fly);
 }
-.film-reel.layout-grid .reel-shot img{
-  max-height:58vh;
-}
+.reel-shot:hover img{transform:scale(1.025)}
 
-/* Curved Frame 1: Soft Arch Top + Curved Base */
-.reel-shot.curve-arch .image-wrap{
-  padding:6px;
-  border-radius:120px 120px 24px 24px;
-}
-.reel-shot.curve-arch img{
-  border-radius:114px 114px 18px 18px;
-}
-
-/* Frame 2: Deep Rounded Card */
-.reel-shot.curve-rounded .image-wrap{
-  padding:6px;
-  border-radius:40px;
-}
-.reel-shot.curve-rounded img{
-  border-radius:34px;
-}
-
-/* Frame 3: Flowing Asymmetric Curves + Offset Accent Backing */
-.reel-shot.curve-wave .image-wrap{
-  padding:7px;
-  border-radius:64px 22px 74px 26px;
-  box-shadow:9px 9px 0 var(--ch-glow),0 18px 42px rgba(0,0,0,.38);
-}
-.reel-shot.curve-wave img{
-  border-radius:56px 16px 66px 20px;
-}
-
-/* Frame 4: Soft Oval-Rectangle Blend + Double Hairline */
-.reel-shot.curve-oval .image-wrap{
-  padding:8px;
-  border-radius:78px / 44px;
-  outline:1px solid var(--ch-soft);
-  outline-offset:-4px;
-}
-.reel-shot.curve-oval img{
-  border-radius:70px / 38px;
-}
+/* Refined full-bleed frame shapes */
+.reel-shot.frame-arch .image-wrap{border-radius:140px 140px 28px 28px}
+.reel-shot.frame-rounded .image-wrap{border-radius:42px}
+.reel-shot.frame-wave .image-wrap{border-radius:78px 24px 78px 24px}
+.reel-shot.frame-pill .image-wrap{border-radius:28px 110px 28px 110px}
 
 .reel-caption{
   display:flex;align-items:baseline;justify-content:center;gap:14px;
-  margin-top:13px;padding:6px 12px 0;text-align:center;
+  margin-top:14px;padding:4px 12px 0;text-align:center;
+  transition:transform .22s var(--ease-fly);
 }
+.reel-shot:hover .reel-caption{transform:translate3d(0,-2px,0)}
 .reel-caption .count{
   font:600 8px "DM Sans",sans-serif;letter-spacing:.2em;
-  color:var(--ch-accent);padding:3px 8px;border:1px solid var(--ch-soft);border-radius:999px;
+  color:var(--ch-accent);padding:3px 9px;border:1px solid var(--ch-soft);border-radius:999px;
+  transition:background .2s ease,color .2s ease;
+}
+.reel-shot:hover .reel-caption .count{
+  background:var(--ch-accent);
+  color:#1b0f16;
 }
 .reel-caption .words{font:italic 20px/1.3 "Cormorant Garamond",serif;color:#f1dfd4}
 
-.film-outro{text-align:center;margin:52px auto 0;max-width:720px;color:#e6d2c6}
+.film-outro{text-align:center;margin:56px auto 0;max-width:720px;color:#e6d2c6}
 .film-outro .rule{height:1px;width:120px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--ch-accent),transparent)}
 .film-outro p{font:italic clamp(22px,2.8vw,32px)/1.25 "Cormorant Garamond",serif;color:var(--ch-accent);margin:0}
 .film-controls{display:flex;justify-content:center;gap:28px;margin-top:26px;flex-wrap:wrap}
 .film-controls button{
-  border:0;border-bottom:1px solid var(--ch-soft);padding:9px 2px;background:transparent;
-  color:#f0dfd4;font:500 8px "DM Sans",sans-serif;letter-spacing:.15em;
+  border:0;border-bottom:1px solid var(--ch-soft);padding:9px 4px;background:transparent;
+  color:#f0dfd4;font:500 8.5px "DM Sans",sans-serif;letter-spacing:.16em;
   text-transform:uppercase;cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,transform .2s var(--ease-fly);
 }
-.film-controls button:hover{color:var(--ch-accent);border-color:var(--ch-accent)}
+.film-controls button:hover{color:var(--ch-accent);border-color:var(--ch-accent);transform:translate3d(0,-2px,0)}
 
-@media(max-width:820px){
-  .film-reel.layout-grid{grid-template-columns:1fr}
-  .film-reel.layout-stagger .reel-shot:nth-child(odd),
-  .film-reel.layout-stagger .reel-shot:nth-child(even){align-self:center}
+@media(max-width:900px){
+  .film-reel.layout-grid{
+    grid-template-columns:1fr;
+    justify-items:center;
+  }
+  .film-reel.layout-stagger .reel-shot,
+  .film-reel.layout-portrait .reel-shot,
+  .film-reel.layout-grid .reel-shot{
+    width:100%;
+    max-width:100%;
+    margin-inline:auto;
+  }
 }
 @media(max-width:760px){
-  .hero{padding:0 8vw 12vh}
+  .hero{padding:0 7vw 10vh}
+  .hero:after{inset:12px}
+  .hero-top-meta{top:24px;left:7vw;right:7vw;font-size:7.5px;letter-spacing:.18em}
   .hero-scroll{display:none}
   .timeline-head{display:block;margin-bottom:52px}
   .timeline-head p{margin-top:16px}
   .episode,.episode:nth-child(even),.episode:nth-child(odd){width:100%;align-self:stretch}
-  .one-night-interlude{width:100%;padding:10px 10px 36px}
+  .one-night-interlude{width:100%}
   .film-cover-caption{top:16px;right:16px;max-width:52%;font-size:13px}
-  .film-body{padding:24px 14px 52px}
-  .reel-shot{padding:14px 12px 14px}
-  .reel-shot img{max-height:70vh}
+  .film-body{padding:24px 16px 56px}
+  .reel-shot .image-wrap{max-width:100%;width:100%}
+  .reel-caption .words{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){
+  .read-progress{display:none}
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .episode,.reel-shot{opacity:1;transform:none}
+  .folio-shell,.episode,.one-night-interlude,.wish-card,.reel-shot,.hero-top-meta,.hero-content .eyebrow,.hero-content .hero-title,.hero-content .hero-subtitle,.hero-content .hero-cta-row,.hero-scroll,.film-hero-bg{opacity:1!important;transform:none!important;clip-path:none!important}
 }
 </style>
 </head>
 <body>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
 <div class="noise"></div>
 
 <section class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-top-meta">
+    <span>First Anniversary Keepsake</span>
+    <span>12 · 12 · 2026</span>
+  </div>
   <div class="hero-content">
     <div class="eyebrow">A year of choosing each other</div>
     <h1 class="hero-title">Mounika <em>&amp;</em><br>Akhil</h1>
+    <p class="hero-subtitle">Twelve chapters of vows, golden celebrations, quiet glances, and everyday grace.</p>
+    <div class="hero-cta-row">
+      <a href="#story" class="hero-btn">Begin the Story <span aria-hidden="true">↓</span></a>
+      <span class="hero-line-accent" aria-hidden="true"></span>
+    </div>
   </div>
   <div class="hero-scroll">Scroll to explore</div>
 </section>
 
 <section class="intro-chapel">
-  <div class="folio-shell">
+  <div class="folio-shell reveal-item" id="folioShell">
     <div class="folio-topline">
       <span>THE FIRST ANNIVERSARY</span>
       <span class="folio-heart" aria-hidden="true">♡</span>
@@ -511,7 +623,7 @@ footer{background:#21131b;color:#c5a998;padding:24px;text-align:center;font-size
 </main>
 
 <section class="wish-folio">
-  <div class="wish-card">
+  <div class="wish-card reveal-item" id="wishCard">
     <div class="wish-heart" aria-hidden="true">For the two of you</div>
     <div class="eyebrow">A little note for Akka &amp; Bava</div>
     <h2>One year in, and what a beautiful story.</h2>
@@ -528,6 +640,7 @@ footer{background:#21131b;color:#c5a998;padding:24px;text-align:center;font-size
     <button class="film-close" id="filmClose">Return to story <span aria-hidden="true">↗</span></button>
   </div>
   <section class="film-hero" id="filmHero">
+    <div class="film-hero-bg" id="filmHeroBg"></div>
     <div>
       <div class="eyebrow" id="filmEyebrow"></div>
       <h2 class="film-title" id="filmTitle"></h2>
@@ -551,18 +664,18 @@ footer{background:#21131b;color:#c5a998;padding:24px;text-align:center;font-size
 
 <script>
 const chapters=[
- {id:"pre",name:"Before the promises",tag:"Pre-engagement",eyebrow:"Chapter 01 · The first portraits",cover:54,desc:"A few portraits, a little anticipation, and the beginning of a beautiful story.",note:"Before the celebrations, there were these lovely portraits — little glimpses of Bride and Groom, each in their own moment, with a beautiful journey ahead.",end:"Every lovely story has a first page.",photos:[52,53,54],captions:["the bride, graceful as ever","the groom, looking sharp","A portrait to remember"],theme:{accent:"#b7c49e",soft:"rgba(183,196,158,.42)",glow:"rgba(114,121,104,.28)",card:"#242b22",motif:"\"✿\"",label:"Botanical Portrait Folio",layout:"layout-portrait",frames:["curve-arch","curve-rounded","curve-wave"]}},
- {id:"engage",name:"The beginning of forever",tag:"Engagement",eyebrow:"Chapter 02 · The engagement",cover:40,desc:"A promise made, a future imagined, and a day to hold close.",note:"A day that brought two families together and marked the start of a promise. Every smile, every detail and every portrait carries a little piece of that happiness.",end:"One promise, held close. A thousand tomorrows waiting ahead.",photos:[28,29,30,31,32,33,34,35,36,38,39,40],captions:["A moment, just for two","A day full of blessings","A promise in their hands","The little details","A memory in black and white","A tender moment","Together in the celebration","A beautiful beginning","A portrait from the day","Bride & Groom","A day to keep forever","The beginning of forever"],theme:{accent:"#d49aa8",soft:"rgba(212,154,168,.44)",glow:"rgba(137,86,100,.28)",card:"#2d1721",motif:"\"♡\"",label:"Promise & Keepsake Album",layout:"layout-grid",frames:["curve-rounded","curve-arch","curve-wave","curve-oval"]}},
- {id:"bride-haldi",name:"Bride’s golden moments",tag:"Bride’s haldi",eyebrow:"Chapter 03 · Bride’s haldi",cover:22,desc:"Golden hues, joyful smiles and a bride glowing in every frame.",note:"Our beautiful bride surrounded by colour and celebration. The warmest shades, the sweetest smiles and a glow that needed no extra sparkle.",end:"The sunshine of the day, and the glow of our bride.",photos:[22,23,24,25],captions:["A glow all her own","Golden moments","A little sunshine, a lot of joy","Grace in every colour"],theme:{accent:"#e0b16c",soft:"rgba(224,177,108,.45)",glow:"rgba(164,93,66,.26)",card:"#311e18",motif:"\"☀\"",label:"Golden Hour Edition",layout:"layout-stagger",frames:["curve-wave","curve-rounded","curve-arch","curve-oval"]}},
- {id:"groom-haldi",name:"Groom’s golden hour",tag:"Groom’s haldi",eyebrow:"Chapter 04 · Groom’s haldi",cover:41,desc:"A cheerful celebration for the groom, full of colour and happy moments.",note:"The groom’s haldi brought its own warmth — happy moments, traditional colours and a celebration full of smiles.",end:"Our groom, surrounded by golden memories.",photos:[41,42,43,44],captions:["The groom in his element","A moment in the sunshine","A golden little celebration","Looking every bit himself"],theme:{accent:"#d9a466",soft:"rgba(217,164,102,.44)",glow:"rgba(152,97,61,.26)",card:"#2f1f17",motif:"\"✦\"",label:"Warm Sunlit Reel",layout:"layout-grid",frames:["curve-oval","curve-wave","curve-rounded","curve-arch"]}},
- {id:"main-haldi",name:"Together in every colour",tag:"Main haldi",eyebrow:"Chapter 05 · The main haldi",cover:47,desc:"A celebration stitched together with colour, laughter and family.",note:"The happiest kind of colour — bright, joyful and shared with the people who make every occasion special. Bride and Groom, at the heart of it all.",end:"A little colour, a lot of love, and memories for years.",photos:[47,48,49,50],captions:["A celebration in colour","A bright moment","A moment to cherish","A joyful portrait"],theme:{accent:"#dfb676",soft:"rgba(223,182,118,.45)",glow:"rgba(155,115,62,.26)",card:"#302219",motif:"\"✿\"",label:"Festive Colour Chronicle",layout:"layout-stagger",frames:["curve-arch","curve-oval","curve-wave","curve-rounded"]}},
- {id:"groom",name:"Groom to be",tag:"Groom to be",eyebrow:"Chapter 06",cover:45,desc:"A few lovely portraits of the groom before the celebrations began.",note:"A few portraits of the groom before the celebrations began — calm, handsome and ready for a day that would become a favourite memory.",end:"Our groom, with a beautiful new chapter ahead.",photos:[45,46],captions:["Groom, looking his best","A moment before the big day"],theme:{accent:"#ccb094",soft:"rgba(204,176,148,.42)",glow:"rgba(125,94,74,.24)",card:"#2b1d1b",label:"Classic Portrait Study",layout:"layout-portrait",frames:["curve-rounded","curve-wave"]}},
- {id:"bride",name:"Bride to be",tag:"Bride to be",eyebrow:"Chapter 07",cover:26,desc:"A few lovely portraits of the bride, with all the excitement of the days ahead.",note:"The bride, beautiful in every frame — carrying the excitement of the days ahead with such grace. These are the portraits that make the countdown feel even sweeter.",end:"Our bride, beautiful then and always.",photos:[26,27],captions:["Our beautiful bride","A portrait full of grace"],theme:{accent:"#dfa7b0",soft:"rgba(223,167,176,.44)",glow:"rgba(148,88,104,.26)",card:"#2f1822",motif:"\"♡\"",label:"Bridal Grace Collection",layout:"layout-portrait",frames:["curve-arch","curve-oval"]}},
- {id:"before-wedding",name:"Before the big day",tag:"Before the wedding",eyebrow:"Chapter 08 · The final moments",cover:16,coverPair:20,desc:"The quiet anticipation before a day full of promises.",note:"Before the music, the colours and the celebrations, there were these quiet moments — getting ready, taking it all in, and waiting for a day that would become a favourite memory.",end:"Every beautiful day begins with a little anticipation.",photos:[16,20,17,18,19,21],captions:["Bride, in her own moment","Groom, ready for the day","A quiet pause before forever","A glimpse of the bride","A moment to remember","The excitement was real"],theme:{accent:"#cfa4b2",soft:"rgba(207,164,178,.42)",glow:"rgba(110,69,88,.26)",card:"#281620",motif:"\"⋆\"",label:"Quiet Prelude Reel",layout:"layout-stagger",frames:["curve-rounded","curve-wave","curve-arch","curve-oval"]}},
- {id:"details",name:"The little details",tag:"Wedding details",eyebrow:"Chapter 09 · The details",cover:68,desc:"The rings, the flowers, the promises and all the thoughtful touches.",note:"Every celebration has details that quietly hold the day together. A ring, a bouquet, a hand held close — little things that become part of a much bigger story.",end:"The smallest details often hold the deepest meaning.",photos:[63,64,65,66,67,68,69,70,71],captions:["A detail from the day","A quiet moment before the vows","A beautiful setting","Flowers and finishing touches","A hand to hold","The promise in a photograph","A table dressed for celebration","A bouquet for the bride","A little keepsake"],theme:{accent:"#d5b58a",soft:"rgba(213,181,138,.44)",glow:"rgba(138,104,76,.24)",card:"#2b1c1c",motif:"\"✦\"",label:"Heirloom Details Archive",layout:"layout-grid",frames:["curve-oval","curve-rounded","curve-wave","curve-arch"]}},
- {id:"wedding",name:"The wedding day",tag:"The wedding",eyebrow:"Chapter 10 · The wedding",cover:73,desc:"A day of grace, joy and promises made before God and loved ones.",note:"A beautiful celebration, a room full of blessings, and the beginning of a life together.",end:"May the vows spoken that day keep blooming through every season.",photos:[72,73,74,75,76,77,78,79,80],captions:["A beautiful beginning","A graceful portrait","A day full of blessings","A moment to remember","A lovely portrait","A portrait from the day","A place filled with meaning","A moment from the day","A graceful detail"],theme:{accent:"#d8b48a",soft:"rgba(216,180,138,.45)",glow:"rgba(122,74,104,.3)",card:"#291522",motif:"\"♡\"",label:"Sacred Vows Gallery",layout:"layout-grid",frames:["curve-arch","curve-wave","curve-rounded","curve-oval"]}},
- {id:"reception",name:"The celebration continues",tag:"The reception",eyebrow:"Chapter 11 · The reception",cover:56,desc:"A little glamour, a lot of happiness, and everyone celebrating together.",note:"The celebration carried on with beautiful outfits, bright lights and the people who came to share in their happiness. A chapter full of colour and lovely memories.",end:"A night to celebrate, and memories to take home.",photos:[55,56,57,58,59,60,61,62],captions:["A handsome look for the occasion","A little dance of happiness","A moment from the celebration","A celebration full of colour","A beautiful entrance","The joy of celebrating","A frame full of joy","A moment to remember"],theme:{accent:"#dc9ba8",soft:"rgba(220,155,168,.44)",glow:"rgba(136,68,94,.28)",card:"#2f1521",motif:"\"⋆\"",label:"Evening Celebration Reel",layout:"layout-stagger",frames:["curve-wave","curve-arch","curve-oval","curve-rounded"]}},
- {id:"after",name:"Life, together",tag:"After the wedding",eyebrow:"Chapter 12 · Life together",cover:9,desc:"The first pages of everyday life, made special by being together.",note:"And then came the lovely ordinary moments — outings, photographs, family time and the simple happiness of having each other. The wedding was one beautiful day; the life together is the real adventure.",end:"One year down. So many beautiful chapters still waiting.",photos:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],captions:["A memory from the days after","A lovely day out","A day worth remembering","A little everyday happiness","A moment to smile about","A little memory to keep","A celebration after the celebrations","A favourite photograph","A day in the sunshine","A lovely moment","A memory to keep","A favourite moment","A little more of life together","A day worth remembering","And the story carries on"],theme:{accent:"#cfa6a8",soft:"rgba(207,166,168,.44)",glow:"rgba(128,84,96,.26)",card:"#281720",motif:"\"♡\"",label:"Everyday Forever Journal",layout:"layout-grid",frames:["curve-rounded","curve-wave","curve-arch","curve-oval"]}}
+ {id:"pre",name:"Before the promises",tag:"Pre-engagement",eyebrow:"Chapter 01 · The first portraits",cover:54,desc:"A few portraits, a little anticipation, and the beginning of a beautiful story.",note:"Before the celebrations, there were these lovely portraits — little glimpses of Bride and Groom, each in their own moment, with a beautiful journey ahead.",end:"Every lovely story has a first page.",photos:[52,53,54],captions:["the bride, graceful as ever","the groom, looking sharp","A portrait to remember"],theme:{accent:"#b7c49e",soft:"rgba(183,196,158,.42)",glow:"rgba(114,121,104,.28)",motif:"\"✿\"",label:"Botanical Portrait Folio",layout:"layout-portrait",frames:["frame-arch","frame-rounded","frame-wave"]}},
+ {id:"engage",name:"The beginning of forever",tag:"Engagement",eyebrow:"Chapter 02 · The engagement",cover:40,desc:"A promise made, a future imagined, and a day to hold close.",note:"A day that brought two families together and marked the start of a promise. Every smile, every detail and every portrait carries a little piece of that happiness.",end:"One promise, held close. A thousand tomorrows waiting ahead.",photos:[28,29,30,31,32,33,34,35,36,38,39,40],captions:["A moment, just for two","A day full of blessings","A promise in their hands","The little details","A memory in black and white","A tender moment","Together in the celebration","A beautiful beginning","A portrait from the day","Bride & Groom","A day to keep forever","The beginning of forever"],theme:{accent:"#d49aa8",soft:"rgba(212,154,168,.44)",glow:"rgba(137,86,100,.28)",motif:"\"♡\"",label:"Promise & Keepsake Album",layout:"layout-grid",frames:["frame-rounded","frame-arch","frame-wave","frame-pill"]}},
+ {id:"bride-haldi",name:"Bride’s golden moments",tag:"Bride’s haldi",eyebrow:"Chapter 03 · Bride’s haldi",cover:22,desc:"Golden hues, joyful smiles and a bride glowing in every frame.",note:"Our beautiful bride surrounded by colour and celebration. The warmest shades, the sweetest smiles and a glow that needed no extra sparkle.",end:"The sunshine of the day, and the glow of our bride.",photos:[22,23,24,25],captions:["A glow all her own","Golden moments","A little sunshine, a lot of joy","Grace in every colour"],theme:{accent:"#e0b16c",soft:"rgba(224,177,108,.45)",glow:"rgba(164,93,66,.26)",motif:"\"☀\"",label:"Golden Hour Edition",layout:"layout-stagger",frames:["frame-wave","frame-rounded","frame-arch","frame-pill"]}},
+ {id:"groom-haldi",name:"Groom’s golden hour",tag:"Groom’s haldi",eyebrow:"Chapter 04 · Groom’s haldi",cover:41,desc:"A cheerful celebration for the groom, full of colour and happy moments.",note:"The groom’s haldi brought its own warmth — happy moments, traditional colours and a celebration full of smiles.",end:"Our groom, surrounded by golden memories.",photos:[41,42,43,44],captions:["The groom in his element","A moment in the sunshine","A golden little celebration","Looking every bit himself"],theme:{accent:"#d9a466",soft:"rgba(217,164,102,.44)",glow:"rgba(152,97,61,.26)",motif:"\"✦\"",label:"Warm Sunlit Reel",layout:"layout-grid",frames:["frame-pill","frame-wave","frame-rounded","frame-arch"]}},
+ {id:"main-haldi",name:"Together in every colour",tag:"Main haldi",eyebrow:"Chapter 05 · The main haldi",cover:47,desc:"A celebration stitched together with colour, laughter and family.",note:"The happiest kind of colour — bright, joyful and shared with the people who make every occasion special. Bride and Groom, at the heart of it all.",end:"A little colour, a lot of love, and memories for years.",photos:[47,48,49,50],captions:["A celebration in colour","A bright moment","A moment to cherish","A joyful portrait"],theme:{accent:"#dfb676",soft:"rgba(223,182,118,.45)",glow:"rgba(155,115,62,.26)",motif:"\"✿\"",label:"Festive Colour Chronicle",layout:"layout-stagger",frames:["frame-arch","frame-pill","frame-wave","frame-rounded"]}},
+ {id:"groom",name:"Groom to be",tag:"Groom to be",eyebrow:"Chapter 06",cover:45,desc:"A few lovely portraits of the groom before the celebrations began.",note:"A few portraits of the groom before the celebrations began — calm, handsome and ready for a day that would become a favourite memory.",end:"Our groom, with a beautiful new chapter ahead.",photos:[45,46],captions:["Groom, looking his best","A moment before the big day"],theme:{accent:"#ccb094",soft:"rgba(204,176,148,.42)",glow:"rgba(125,94,74,.24)",motif:"\"✦\"",label:"Classic Portrait Study",layout:"layout-portrait",frames:["frame-rounded","frame-wave"]}},
+ {id:"bride",name:"Bride to be",tag:"Bride to be",eyebrow:"Chapter 07",cover:26,desc:"A few lovely portraits of the bride, with all the excitement of the days ahead.",note:"The bride, beautiful in every frame — carrying the excitement of the days ahead with such grace. These are the portraits that make the countdown feel even sweeter.",end:"Our bride, beautiful then and always.",photos:[26,27],captions:["Our beautiful bride","A portrait full of grace"],theme:{accent:"#dfa7b0",soft:"rgba(223,167,176,.44)",glow:"rgba(148,88,104,.26)",motif:"\"♡\"",label:"Bridal Grace Collection",layout:"layout-portrait",frames:["frame-arch","frame-pill"]}},
+ {id:"before-wedding",name:"Before the big day",tag:"Before the wedding",eyebrow:"Chapter 08 · The final moments",cover:16,coverPair:20,desc:"The quiet anticipation before a day full of promises.",note:"Before the music, the colours and the celebrations, there were these quiet moments — getting ready, taking it all in, and waiting for a day that would become a favourite memory.",end:"Every beautiful day begins with a little anticipation.",photos:[16,20,17,18,19,21],captions:["Bride, in her own moment","Groom, ready for the day","A quiet pause before forever","A glimpse of the bride","A moment to remember","The excitement was real"],theme:{accent:"#cfa4b2",soft:"rgba(207,164,178,.42)",glow:"rgba(110,69,88,.26)",motif:"\"⋆\"",label:"Quiet Prelude Reel",layout:"layout-stagger",frames:["frame-rounded","frame-wave","frame-arch","frame-pill"]}},
+ {id:"details",name:"The little details",tag:"Wedding details",eyebrow:"Chapter 09 · The details",cover:68,desc:"The rings, the flowers, the promises and all the thoughtful touches.",note:"Every celebration has details that quietly hold the day together. A ring, a bouquet, a hand held close — little things that become part of a much bigger story.",end:"The smallest details often hold the deepest meaning.",photos:[63,64,65,66,67,68,69,70,71],captions:["A detail from the day","A quiet moment before the vows","A beautiful setting","Flowers and finishing touches","A hand to hold","The promise in a photograph","A table dressed for celebration","A bouquet for the bride","A little keepsake"],theme:{accent:"#d5b58a",soft:"rgba(213,181,138,.44)",glow:"rgba(138,104,76,.24)",motif:"\"✦\"",label:"Heirloom Details Archive",layout:"layout-grid",frames:["frame-pill","frame-rounded","frame-wave","frame-arch"]}},
+ {id:"wedding",name:"The wedding day",tag:"The wedding",eyebrow:"Chapter 10 · The wedding",cover:73,desc:"A day of grace, joy and promises made before God and loved ones.",note:"A beautiful celebration, a room full of blessings, and the beginning of a life together.",end:"May the vows spoken that day keep blooming through every season.",photos:[72,73,74,75,76,77,78,79,80],captions:["A beautiful beginning","A graceful portrait","A day full of blessings","A moment to remember","A lovely portrait","A portrait from the day","A place filled with meaning","A moment from the day","A graceful detail"],theme:{accent:"#d8b48a",soft:"rgba(216,180,138,.45)",glow:"rgba(122,74,104,.3)",motif:"\"♡\"",label:"Sacred Vows Gallery",layout:"layout-grid",frames:["frame-arch","frame-wave","frame-rounded","frame-pill"]}},
+ {id:"reception",name:"The celebration continues",tag:"The reception",eyebrow:"Chapter 11 · The reception",cover:56,desc:"A little glamour, a lot of happiness, and everyone celebrating together.",note:"The celebration carried on with beautiful outfits, bright lights and the people who came to share in their happiness. A chapter full of colour and lovely memories.",end:"A night to celebrate, and memories to take home.",photos:[55,56,57,58,59,60,61,62],captions:["A handsome look for the occasion","A little dance of happiness","A moment from the celebration","A celebration full of colour","A beautiful entrance","The joy of celebrating","A frame full of joy","A moment to remember"],theme:{accent:"#dc9ba8",soft:"rgba(220,155,168,.44)",glow:"rgba(136,68,94,.28)",motif:"\"⋆\"",label:"Evening Celebration Reel",layout:"layout-stagger",frames:["frame-wave","frame-arch","frame-pill","frame-rounded"]}},
+ {id:"after",name:"Life, together",tag:"After the wedding",eyebrow:"Chapter 12 · Life together",cover:9,desc:"The first pages of everyday life, made special by being together.",note:"And then came the lovely ordinary moments — outings, photographs, family time and the simple happiness of having each other. The wedding was one beautiful day; the life together is the real adventure.",end:"One year down. So many beautiful chapters still waiting.",photos:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],captions:["A memory from the days after","A lovely day out","A day worth remembering","A little everyday happiness","A moment to smile about","A little memory to keep","A celebration after the celebrations","A favourite photograph","A day in the sunshine","A lovely moment","A memory to keep","A favourite moment","A little more of life together","A day worth remembering","And the story carries on"],theme:{accent:"#cfa6a8",soft:"rgba(207,166,168,.44)",glow:"rgba(128,84,96,.26)",motif:"\"♡\"",label:"Everyday Forever Journal",layout:"layout-grid",frames:["frame-rounded","frame-wave","frame-arch","frame-pill"]}}
 ];
 
 const coverCaptions={
@@ -580,49 +693,94 @@ const coverCaptions={
  "after":"The beautiful days that followed"
 };
 
-const defaultFrames=["curve-arch","curve-rounded","curve-wave","curve-oval"];
+const defaultFrames=["frame-arch","frame-rounded","frame-wave","frame-pill"];
 const episodes=document.getElementById("episodes"),film=document.getElementById("film"),reel=document.getElementById("filmReel");
+const filmHeroBg=document.getElementById("filmHeroBg");
+const readProgress=document.getElementById("readProgress");
 let current=0;
+let revealTimer=0;
+let heroAnimTimer=0;
+let filmScrollHandler=null;
+
+// Top scroll progress bar
+let scrollRaf=0;
+window.addEventListener("scroll",()=>{
+ if(scrollRaf)return;
+ scrollRaf=requestAnimationFrame(()=>{
+  const doc=document.documentElement;
+  const max=doc.scrollHeight-window.innerHeight;
+  const pct=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+  readProgress.style.transform=`scaleX(${pct})`;
+  scrollRaf=0;
+ });
+},{passive:true});
 
 chapters.forEach((c,i)=>{
  if(c.id==="before-wedding"){
   const interlude=document.createElement("figure");
-  interlude.className="one-night-interlude";
-  interlude.innerHTML=`<img src="Archives/images/51.jpg" alt="A photograph from one night away" loading="lazy"><figcaption>One night away</figcaption>`;
+  interlude.className="one-night-interlude reveal-item";
+  interlude.innerHTML=`<img src="images/51.jpg" alt="A photograph from one night away" loading="lazy" decoding="async"><figcaption>One night away</figcaption>`;
   episodes.appendChild(interlude);
  }
  const el=document.createElement("article");
- el.className="episode";
+ el.className=`episode reveal-item ${i%2===0?"from-left":"from-right"}`;
  el.tabIndex=0;
  el.setAttribute("role","button");
  el.setAttribute("aria-label",`Open ${c.name}`);
  const coverCaption=coverCaptions[c.id]||"A moment to remember";
+ const eagerAttr=i<2?`loading="eager"`:`loading="lazy"`;
  const visual=c.coverPair
-  ? `<div class="episode-visual episode-pair"><img src="Archives/images/${c.cover}.jpg" alt="Bride’s portrait" loading="lazy"><img src="Archives/images/${c.coverPair}.jpg" alt="Groom’s portrait" loading="lazy"><span class="episode-cover-caption">${coverCaption}</span></div>`
-  : `<div class="episode-visual"><img src="Archives/images/${c.cover}.jpg" alt="${coverCaption}" loading="lazy"><span class="episode-cover-caption">${coverCaption}</span></div>`;
+  ? `<div class="episode-visual episode-pair"><img src="images/${c.cover}.jpg" alt="Bride’s portrait" ${eagerAttr} decoding="async"><img src="images/${c.coverPair}.jpg" alt="Groom’s portrait" ${eagerAttr} decoding="async"><span class="episode-cover-caption">${coverCaption}</span></div>`
+  : `<div class="episode-visual"><img src="images/${c.cover}.jpg" alt="${coverCaption}" ${eagerAttr} decoding="async"><span class="episode-cover-caption">${coverCaption}</span></div>`;
  el.innerHTML=visual+`<div class="episode-info"><div class="episode-heading"><span class="episode-index">${String(i+1).padStart(2,"0")}</span><h3 class="episode-title">${c.name}</h3></div><span class="episode-enter" aria-hidden="true">↗</span></div>`;
- el.addEventListener("click",()=>openFilm(i));
- el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openFilm(i)}});
+ el.addEventListener("click",()=>openChapter(i));
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openChapter(i)}});
  episodes.appendChild(el);
 });
 
 const epObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(e.isIntersecting){e.target.classList.add("in");epObserver.unobserve(e.target)}
-}),{threshold:.12});
-document.querySelectorAll(".episode").forEach(e=>epObserver.observe(e));
+ if(e.isIntersecting){
+  e.target.classList.add("in");
+  epObserver.unobserve(e.target);
+ }
+}),{rootMargin:"0px 0px 4% 0px",threshold:.02});
+document.querySelectorAll(".reveal-item").forEach(e=>epObserver.observe(e));
 
 function applyChapterTheme(c){
  const t=c.theme||{};
  film.style.setProperty("--ch-accent",t.accent||"#c5a36f");
- film.style.setProperty("--ch-soft",t.soft||"rgba(197,163,111,.45)");
+ film.style.setProperty("--ch-soft",t.soft||"rgba(197,163,111,.42)");
  film.style.setProperty("--ch-glow",t.glow||"rgba(137,86,100,.24)");
- film.style.setProperty("--ch-card",t.card||"#2c1822");
  film.style.setProperty("--ch-motif",t.motif||"\"♡\"");
  document.getElementById("filmNavNote").textContent=t.label||"A keepsake of their beginning";
  reel.className=`film-reel ${t.layout||"layout-stagger"}`;
 }
 
-function openFilm(i){
+function revealVisibleShots(){
+ const filmRect=film.getBoundingClientRect();
+ reel.querySelectorAll(".reel-shot:not(.show)").forEach(shot=>{
+  const r=shot.getBoundingClientRect();
+  if(r.top < filmRect.bottom + 80){
+   shot.classList.add("show");
+  }
+ });
+}
+
+function triggerMainChapterImageSplitZoom(coverNum){
+ clearTimeout(heroAnimTimer);
+ filmHeroBg.style.backgroundImage=`url("images/${coverNum}.jpg")`;
+ filmHeroBg.classList.remove("split-zoom-reveal");
+ void filmHeroBg.offsetWidth;
+ filmHeroBg.classList.add("split-zoom-reveal");
+ heroAnimTimer=setTimeout(()=>filmHeroBg.classList.remove("split-zoom-reveal"),450);
+}
+
+function openChapter(i){
+ clearTimeout(revealTimer);
+ if(filmScrollHandler){
+  film.removeEventListener("scroll",filmScrollHandler);
+  filmScrollHandler=null;
+ }
  current=i;
  const c=chapters[i];
  applyChapterTheme(c);
@@ -634,17 +792,16 @@ function openFilm(i){
  document.getElementById("filmNote").textContent=c.note;
  document.getElementById("filmEnd").textContent=c.end;
 
- const filmHero=document.getElementById("filmHero");
- filmHero.style.setProperty("--filmcover",`url("Archives/images/${c.cover}.jpg")`);
-
  const palette=(c.theme&&c.theme.frames&&c.theme.frames.length)?c.theme.frames:defaultFrames;
  reel.innerHTML="";
  c.photos.forEach((n,j)=>{
   const figure=document.createElement("figure");
   const frameClass=palette[j%palette.length];
   figure.className=`reel-shot ${frameClass}`;
+  figure.style.transitionDelay=`${Math.min(j,3)*35}ms`;
+  const loadMode=j<2?"eager":"lazy";
   figure.innerHTML=`
-   <div class="image-wrap"><img src="Archives/images/${n}.jpg" alt="${c.captions[j]||"A memory"}" loading="lazy"></div>
+   <div class="image-wrap"><img src="images/${n}.jpg" alt="${c.captions[j]||"A memory"}" loading="${loadMode}" decoding="async"></div>
    <figcaption class="reel-caption">
     <span class="count">${String(j+1).padStart(2,"0")} / ${String(c.photos.length).padStart(2,"0")}</span>
     <span class="words">${c.captions[j]||"A moment to treasure"}</span>
@@ -656,28 +813,34 @@ function openFilm(i){
  film.setAttribute("aria-hidden","false");
  document.body.classList.add("modal-open");
  film.scrollTop=0;
+ triggerMainChapterImageSplitZoom(c.cover);
 
- const shots=[...reel.querySelectorAll(".reel-shot")];
- const io=new IntersectionObserver(entries=>entries.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}
- }),{root:film,threshold:.1});
- shots.forEach(x=>io.observe(x));
+ revealTimer=setTimeout(()=>revealVisibleShots(),50);
+ filmScrollHandler=()=>requestAnimationFrame(revealVisibleShots);
+ film.addEventListener("scroll",filmScrollHandler,{passive:true});
 }
 
 function closeFilm(){
+ clearTimeout(revealTimer);
+ clearTimeout(heroAnimTimer);
+ if(filmScrollHandler){
+  film.removeEventListener("scroll",filmScrollHandler);
+  filmScrollHandler=null;
+ }
+ filmHeroBg.classList.remove("split-zoom-reveal");
  film.classList.remove("active");
  film.setAttribute("aria-hidden","true");
  document.body.classList.remove("modal-open");
 }
 
 document.getElementById("filmClose").addEventListener("click",closeFilm);
-document.getElementById("prevEpisode").addEventListener("click",()=>openFilm((current-1+chapters.length)%chapters.length));
-document.getElementById("nextEpisode").addEventListener("click",()=>openFilm((current+1)%chapters.length));
+document.getElementById("prevEpisode").addEventListener("click",()=>openChapter((current-1+chapters.length)%chapters.length));
+document.getElementById("nextEpisode").addEventListener("click",()=>openChapter((current+1)%chapters.length));
 document.addEventListener("keydown",e=>{
  if(!film.classList.contains("active"))return;
  if(e.key==="Escape")closeFilm();
- if(e.key==="ArrowRight")openFilm((current+1)%chapters.length);
- if(e.key==="ArrowLeft")openFilm((current-1+chapters.length)%chapters.length);
+ if(e.key==="ArrowRight")openChapter((current+1)%chapters.length);
+ if(e.key==="ArrowLeft")openChapter((current-1+chapters.length)%chapters.length);
 });
 </script>
 </body>
