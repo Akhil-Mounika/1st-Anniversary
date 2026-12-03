@@ -57,7 +57,7 @@ img{display:block;max-width:100%}
 }
 .hero-bg{
   position:absolute;inset:0;z-index:-3;
-  background:url("images/78.jpg") center 20%/cover no-repeat;
+  background:url("Archives/images/78.jpg") center 20%/cover no-repeat;
   transform:scale(1.03);animation:heroPan 28s ease-in-out infinite alternate;
 }
 .hero:before{
@@ -588,7 +588,7 @@ chapters.forEach((c,i)=>{
  if(c.id==="before-wedding"){
   const interlude=document.createElement("figure");
   interlude.className="one-night-interlude";
-  interlude.innerHTML=`<img src="images/51.jpg" alt="A photograph from one night away" loading="lazy"><figcaption>One night away</figcaption>`;
+  interlude.innerHTML=`<img src="Archives/images/51.jpg" alt="A photograph from one night away" loading="lazy"><figcaption>One night away</figcaption>`;
   episodes.appendChild(interlude);
  }
  const el=document.createElement("article");
@@ -598,8 +598,8 @@ chapters.forEach((c,i)=>{
  el.setAttribute("aria-label",`Open ${c.name}`);
  const coverCaption=coverCaptions[c.id]||"A moment to remember";
  const visual=c.coverPair
-  ? `<div class="episode-visual episode-pair"><img src="images/${c.cover}.jpg" alt="Bride’s portrait" loading="lazy"><img src="images/${c.coverPair}.jpg" alt="Groom’s portrait" loading="lazy"><span class="episode-cover-caption">${coverCaption}</span></div>`
-  : `<div class="episode-visual"><img src="images/${c.cover}.jpg" alt="${coverCaption}" loading="lazy"><span class="episode-cover-caption">${coverCaption}</span></div>`;
+  ? `<div class="episode-visual episode-pair"><img src="Archives/images/${c.cover}.jpg" alt="Bride’s portrait" loading="lazy"><img src="Archives/images/${c.coverPair}.jpg" alt="Groom’s portrait" loading="lazy"><span class="episode-cover-caption">${coverCaption}</span></div>`
+  : `<div class="episode-visual"><img src="Archives/images/${c.cover}.jpg" alt="${coverCaption}" loading="lazy"><span class="episode-cover-caption">${coverCaption}</span></div>`;
  el.innerHTML=visual+`<div class="episode-info"><div class="episode-heading"><span class="episode-index">${String(i+1).padStart(2,"0")}</span><h3 class="episode-title">${c.name}</h3></div><span class="episode-enter" aria-hidden="true">↗</span></div>`;
  el.addEventListener("click",()=>openFilm(i));
  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openFilm(i)}});
@@ -635,7 +635,7 @@ function openFilm(i){
  document.getElementById("filmEnd").textContent=c.end;
 
  const filmHero=document.getElementById("filmHero");
- filmHero.style.setProperty("--filmcover",`url("images/${c.cover}.jpg")`);
+ filmHero.style.setProperty("--filmcover",`url("Archives/images/${c.cover}.jpg")`);
 
  const palette=(c.theme&&c.theme.frames&&c.theme.frames.length)?c.theme.frames:defaultFrames;
  reel.innerHTML="";
@@ -644,7 +644,7 @@ function openFilm(i){
   const frameClass=palette[j%palette.length];
   figure.className=`reel-shot ${frameClass}`;
   figure.innerHTML=`
-   <div class="image-wrap"><img src="images/${n}.jpg" alt="${c.captions[j]||"A memory"}" loading="lazy"></div>
+   <div class="image-wrap"><img src="Archives/images/${n}.jpg" alt="${c.captions[j]||"A memory"}" loading="lazy"></div>
    <figcaption class="reel-caption">
     <span class="count">${String(j+1).padStart(2,"0")} / ${String(c.photos.length).padStart(2,"0")}</span>
     <span class="words">${c.captions[j]||"A moment to treasure"}</span>
