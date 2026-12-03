@@ -71,6 +71,7 @@ img{display:block;max-width:100%}
   position:absolute;inset:-6%;z-index:-3;
   background:url("Archives/images/78.jpg") center 20%/cover no-repeat;
   animation:heroDrift 18s var(--ease-glide) infinite alternate;
+  will-change:transform;
 }
 .hero:before{
   content:"";position:absolute;inset:0;z-index:-2;
@@ -216,32 +217,53 @@ img{display:block;max-width:100%}
 .episode{
   width:46%;cursor:pointer;outline:none;
   opacity:0;
-  transition:opacity .42s var(--ease-glide),transform .55s var(--ease-fly);
+  transition:opacity .38s var(--ease-glide),transform .48s var(--ease-fly);
+  will-change:transform,opacity;
 }
-.episode.from-left{transform:translate3d(-36vw,0,0)}
-.episode.from-right{transform:translate3d(36vw,0,0)}
+.episode.from-left{transform:translate3d(-18vw,14px,0)}
+.episode.from-right{transform:translate3d(18vw,14px,0)}
 .episode.in{opacity:1;transform:translate3d(0,0,0)}
-.episode.in:hover,.episode.in:focus-visible{transform:translate3d(0,-5px,0)}
+.episode.in:hover,.episode.in:focus-visible{transform:translate3d(0,-6px,0)}
 .episode:nth-child(even){align-self:flex-end}
 .episode:nth-child(odd){align-self:flex-start}
 
-/* Full-bleed timeline frame shapes */
+/* Animated timeline frame + subtle golden border pulse & light sweep */
 .episode-visual{
   position:relative;overflow:hidden;
   border:1.5px solid rgba(197,163,111,.62);
   box-shadow:0 16px 36px rgba(0,0,0,.35);
-  transition:transform .25s var(--ease-fly),border-color .2s ease;
+  transition:transform .3s var(--ease-fly),border-color .25s ease,box-shadow .3s ease;
+  animation:frameBreath 5s var(--ease-glide) infinite alternate;
+}
+.episode-visual::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,transparent 25%,rgba(255,244,230,.14) 50%,transparent 75%);
+  transform:translate3d(-120%,0,0);
+  transition:transform .7s var(--ease-fly);
+}
+.episode:hover .episode-visual::after,.episode:focus-visible .episode-visual::after{
+  transform:translate3d(120%,0,0);
 }
 .episode:hover .episode-visual,.episode:focus-visible .episode-visual{
-  transform:translate3d(0,-4px,0) scale(1.015);
-  border-color:rgba(230,198,146,.98);
+  transform:translate3d(0,-5px,0) scale(1.018);
+  border-color:rgba(235,204,154,.98);
+  box-shadow:0 22px 44px rgba(0,0,0,.48);
 }
 .episode-visual img{
   width:100%;height:clamp(280px,35vw,440px);
   object-fit:cover;object-position:center 18%;
-  transition:transform .4s var(--ease-fly);
+  transition:transform .55s var(--ease-fly),filter .4s ease;
+  will-change:transform;
 }
-.episode:hover .episode-visual img{transform:scale(1.045)}
+.episode:hover .episode-visual img,.episode:focus-visible .episode-visual img{
+  transform:scale(1.055);
+  filter:brightness(1.04);
+}
+
+@keyframes frameBreath{
+  0%{border-color:rgba(197,163,111,.55)}
+  100%{border-color:rgba(226,192,140,.85)}
+}
 
 .episode:nth-child(4n+1) .episode-visual{border-radius:120px 120px 24px 24px}
 .episode:nth-child(4n+2) .episode-visual{border-radius:42px}
@@ -256,9 +278,9 @@ img{display:block;max-width:100%}
   padding:22px 18px 12px;
   background:linear-gradient(0deg,rgba(20,7,13,.84),rgba(20,7,13,0));
   color:#f6eae0;font:italic 15px/1.25 "Cormorant Garamond",serif;
-  transition:transform .25s var(--ease-fly);
+  transition:transform .28s var(--ease-fly);
 }
-.episode:hover .episode-cover-caption{transform:translate3d(0,-2px,0)}
+.episode:hover .episode-cover-caption{transform:translate3d(0,-3px,0)}
 
 .episode-info{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
@@ -286,13 +308,14 @@ img{display:block;max-width:100%}
   overflow:hidden;border-radius:42px;
   border:1.5px solid rgba(197,163,111,.55);
   box-shadow:0 18px 40px rgba(0,0,0,.35);
-  opacity:0;transform:translate3d(0,42px,0) scale(.97);
-  transition:opacity .45s var(--ease-glide),transform .55s var(--ease-fly);
+  opacity:0;transform:translate3d(0,32px,0) scale(.97);
+  transition:opacity .42s var(--ease-glide),transform .52s var(--ease-fly);
+  animation:frameBreath 5.5s var(--ease-glide) infinite alternate;
 }
 .one-night-interlude.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
-.one-night-interlude.in:hover{transform:translate3d(0,-4px,0) scale(1.01)}
-.one-night-interlude img{width:100%;max-height:68vh;object-fit:cover;object-position:center 20%;transition:transform .4s var(--ease-fly)}
-.one-night-interlude:hover img{transform:scale(1.03)}
+.one-night-interlude.in:hover{transform:translate3d(0,-5px,0) scale(1.015)}
+.one-night-interlude img{width:100%;max-height:68vh;object-fit:cover;object-position:center 20%;transition:transform .5s var(--ease-fly)}
+.one-night-interlude:hover img{transform:scale(1.04)}
 .one-night-interlude figcaption{
   padding:12px 18px 16px;text-align:center;color:#f4e6db;
   background:rgba(28,14,22,.92);
@@ -334,7 +357,7 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
   overflow-y:auto;overflow-x:hidden;
   overscroll-behavior:contain;background:#1b0f16;color:#f5ece3;
 }
-.film.active{display:block;animation:filmFadeIn .16s var(--ease-glide)}
+.film.active{display:block;animation:filmFadeIn .18s var(--ease-glide)}
 @keyframes filmFadeIn{from{opacity:0}to{opacity:1}}
 
 .film-nav{
@@ -352,7 +375,7 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
 }
 .film-close:hover{color:var(--ch-accent);border-color:var(--ch-accent);transform:translate3d(2px,0,0)}
 
-/* Chapter Header + Main Chapter Image (Fast Horizontal Split from Chapter Name + Smooth Reveal + Zoom) */
+/* Chapter Header + Main Chapter Image */
 .film-hero{
   position:relative;isolation:isolate;overflow:hidden;
   min-height:clamp(420px,64vh,700px);padding:7vh 8vw 6vh;
@@ -373,7 +396,7 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
     linear-gradient(0deg,rgba(18,6,12,.86),rgba(18,6,12,.08) 70%);
 }
 .film-hero-bg.split-zoom-reveal{
-  animation:chapterMainImgSplitZoom .42s var(--ease-fly) both;
+  animation:chapterMainImgSplitZoom .45s var(--ease-fly) both;
 }
 @keyframes chapterMainImgSplitZoom{
   0%{
@@ -388,7 +411,7 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
   100%{
     opacity:1;
     clip-path:inset(0% 0% 0% 0%);
-    transform:scale(1.015);
+    transform:scale(1.02);
   }
 }
 .film-hero > div:not(.film-hero-bg){position:relative;z-index:2;max-width:740px}
@@ -433,7 +456,7 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
 }
 .film-intro p{font:italic 20px/1.55 "Cormorant Garamond",serif;color:#e7d5ca;margin:0}
 
-/* Chapter layout modes — always balanced & centered without right drift */
+/* Chapter layout modes */
 .film-reel{
   width:100%;max-width:1160px;margin:0 auto;
   display:flex;flex-direction:column;align-items:center;
@@ -455,24 +478,25 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
   margin-inline:auto;
 }
 
-/* Full-bleed shot container */
+/* Shot entrance & hover animation */
 .reel-shot{
   position:relative;
   display:flex;flex-direction:column;align-items:center;
   width:100%;max-width:100%;min-width:0;
   margin-inline:auto;
-  opacity:0;transform:translate3d(0,18px,0);
+  opacity:0;transform:translate3d(0,22px,0) scale(.985);
   transition:opacity .38s var(--ease-glide),transform .48s var(--ease-fly);
+  will-change:transform,opacity;
 }
 .reel-shot.show{
   opacity:1;
-  transform:translate3d(0,0,0);
+  transform:translate3d(0,0,0) scale(1);
 }
 .reel-shot.show:hover{
-  transform:translate3d(0,-4px,0);
+  transform:translate3d(0,-5px,0) scale(1);
 }
 
-/* Full-bleed framed photo with zero cropping */
+/* Framed photo with animated border sheen & gentle zoom */
 .reel-shot .image-wrap{
   position:relative;
   width:100%;
@@ -482,11 +506,21 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
   background:rgba(16,8,13,.65);
   border:1.5px solid var(--ch-accent);
   box-shadow:0 16px 36px rgba(0,0,0,.38);
-  transition:border-color .2s ease,transform .25s var(--ease-fly);
+  transition:border-color .25s ease,transform .3s var(--ease-fly),box-shadow .3s ease;
+}
+.reel-shot .image-wrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(125deg,transparent 28%,rgba(255,246,235,.16) 50%,transparent 72%);
+  transform:translate3d(-125%,0,0);
+  transition:transform .7s var(--ease-fly);
+}
+.reel-shot:hover .image-wrap::after{
+  transform:translate3d(125%,0,0);
 }
 .reel-shot:hover .image-wrap{
   border-color:#fff1e4;
-  transform:translate3d(0,-3px,0) scale(1.012);
+  transform:translate3d(0,-4px,0) scale(1.015);
+  box-shadow:0 22px 46px rgba(0,0,0,.5);
 }
 .reel-shot img{
   display:block;
@@ -494,20 +528,41 @@ footer{background:#1b0f16;color:#c5a998;padding:24px;text-align:center;font-size
   height:auto;
   max-height:none;
   object-fit:contain;
-  transition:transform .4s var(--ease-fly);
+  transition:transform .55s var(--ease-fly),filter .4s ease;
+  will-change:transform;
 }
-.reel-shot:hover img{transform:scale(1.025)}
+.reel-shot:hover img{
+  transform:scale(1.035);
+  filter:brightness(1.04);
+}
 
-/* Refined full-bleed frame shapes */
-.reel-shot.frame-arch .image-wrap{border-radius:140px 140px 28px 28px}
-.reel-shot.frame-rounded .image-wrap{border-radius:42px}
-.reel-shot.frame-wave .image-wrap{border-radius:78px 24px 78px 24px}
-.reel-shot.frame-pill .image-wrap{border-radius:28px 110px 28px 110px}
+/* Distinct animated frame shapes */
+.reel-shot.frame-arch .image-wrap{border-radius:140px 140px 28px 28px;animation:archFloat 6s var(--ease-glide) infinite alternate}
+.reel-shot.frame-rounded .image-wrap{border-radius:42px;animation:roundedFloat 5.5s var(--ease-glide) infinite alternate}
+.reel-shot.frame-wave .image-wrap{border-radius:78px 24px 78px 24px;animation:waveFloat 6.2s var(--ease-glide) infinite alternate}
+.reel-shot.frame-pill .image-wrap{border-radius:28px 110px 28px 110px;animation:pillFloat 5.8s var(--ease-glide) infinite alternate}
+
+@keyframes archFloat{
+  0%{border-radius:140px 140px 28px 28px}
+  100%{border-radius:152px 152px 34px 34px}
+}
+@keyframes roundedFloat{
+  0%{border-radius:42px}
+  100%{border-radius:52px}
+}
+@keyframes waveFloat{
+  0%{border-radius:78px 24px 78px 24px}
+  100%{border-radius:90px 32px 90px 32px}
+}
+@keyframes pillFloat{
+  0%{border-radius:28px 110px 28px 110px}
+  100%{border-radius:36px 124px 36px 124px}
+}
 
 .reel-caption{
   display:flex;align-items:baseline;justify-content:center;gap:14px;
   margin-top:14px;padding:4px 12px 0;text-align:center;
-  transition:transform .22s var(--ease-fly);
+  transition:transform .24s var(--ease-fly);
 }
 .reel-shot:hover .reel-caption{transform:translate3d(0,-2px,0)}
 .reel-caption .count{
@@ -694,7 +749,6 @@ const coverCaptions={
 };
 
 const defaultFrames=["frame-arch","frame-rounded","frame-wave","frame-pill"];
-const exts=[".jpg",".JPG",".jpeg",".png"];
 const episodes=document.getElementById("episodes"),film=document.getElementById("film"),reel=document.getElementById("filmReel");
 const filmHeroBg=document.getElementById("filmHeroBg");
 const readProgress=document.getElementById("readProgress");
@@ -703,32 +757,8 @@ let revealTimer=0;
 let heroAnimTimer=0;
 let filmScrollHandler=null;
 
-function setImageSrc(img,num){
- let idx=0;
- img.src=`Archives/images/${num}${exts[0]}`;
- img.onerror=()=>{
-  idx+=1;
-  if(idx<exts.length){
-   img.src=`Archives/images/${num}${exts[idx]}`;
-  }else{
-   img.onerror=null;
-  }
- };
-}
-
-function setBgImageSrc(el,num){
- let idx=0;
- const tryNext=()=>{
-  const url=`Archives/images/${num}${exts[idx]}`;
-  const probe=new Image();
-  probe.onload=()=>{el.style.backgroundImage=`url("${url}")`;};
-  probe.onerror=()=>{
-   idx+=1;
-   if(idx<exts.length){tryNext();}
-  };
-  probe.src=url;
- };
- tryNext();
+function photoUrl(num){
+ return `Archives/images/${num}.jpg`;
 }
 
 // Top scroll progress bar
@@ -748,14 +778,7 @@ chapters.forEach((c,i)=>{
  if(c.id==="before-wedding"){
   const interlude=document.createElement("figure");
   interlude.className="one-night-interlude reveal-item";
-  const interludeImg=document.createElement("img");
-  interludeImg.alt="A photograph from one night away";
-  interludeImg.loading="eager";
-  interludeImg.decoding="async";
-  setImageSrc(interludeImg,51);
-  const interludeCap=document.createElement("figcaption");
-  interludeCap.textContent="One night away";
-  interlude.append(interludeImg,interludeCap);
+  interlude.innerHTML=`<img src="${photoUrl(51)}" alt="A photograph from one night away" loading="lazy" decoding="async"><figcaption>One night away</figcaption>`;
   episodes.appendChild(interlude);
  }
  const el=document.createElement("article");
@@ -764,41 +787,12 @@ chapters.forEach((c,i)=>{
  el.setAttribute("role","button");
  el.setAttribute("aria-label",`Open ${c.name}`);
  const coverCaption=coverCaptions[c.id]||"A moment to remember";
- const visual=document.createElement("div");
- visual.className=c.coverPair?"episode-visual episode-pair":"episode-visual";
- if(c.coverPair){
-  const img1=document.createElement("img");
-  img1.alt="Bride’s portrait";
-  img1.loading="eager";
-  img1.decoding="async";
-  setImageSrc(img1,c.cover);
-
-  const img2=document.createElement("img");
-  img2.alt="Groom’s portrait";
-  img2.loading="eager";
-  img2.decoding="async";
-  setImageSrc(img2,c.coverPair);
-
-  const cap=document.createElement("span");
-  cap.className="episode-cover-caption";
-  cap.textContent=coverCaption;
-  visual.append(img1,img2,cap);
- }else{
-  const img=document.createElement("img");
-  img.alt=coverCaption;
-  img.loading="eager";
-  img.decoding="async";
-  setImageSrc(img,c.cover);
-
-  const cap=document.createElement("span");
-  cap.className="episode-cover-caption";
-  cap.textContent=coverCaption;
-  visual.append(img,cap);
- }
- const info=document.createElement("div");
- info.className="episode-info";
- info.innerHTML=`<div class="episode-heading"><span class="episode-index">${String(i+1).padStart(2,"0")}</span><h3 class="episode-title">${c.name}</h3></div><span class="episode-enter" aria-hidden="true">↗</span>`;
- el.append(visual,info);
+ const loadMode=i<2?`loading="eager"`:`loading="lazy"`;
+ const priorityAttr=i<2?` fetchpriority="high"`:``;
+ const visual=c.coverPair
+  ? `<div class="episode-visual episode-pair"><img src="${photoUrl(c.cover)}" alt="Bride’s portrait" ${loadMode} decoding="async"${priorityAttr}><img src="${photoUrl(c.coverPair)}" alt="Groom’s portrait" ${loadMode} decoding="async"${priorityAttr}><span class="episode-cover-caption">${coverCaption}</span></div>`
+  : `<div class="episode-visual"><img src="${photoUrl(c.cover)}" alt="${coverCaption}" ${loadMode} decoding="async"${priorityAttr}><span class="episode-cover-caption">${coverCaption}</span></div>`;
+ el.innerHTML=visual+`<div class="episode-info"><div class="episode-heading"><span class="episode-index">${String(i+1).padStart(2,"0")}</span><h3 class="episode-title">${c.name}</h3></div><span class="episode-enter" aria-hidden="true">↗</span></div>`;
  el.addEventListener("click",()=>openChapter(i));
  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openChapter(i)}});
  episodes.appendChild(el);
@@ -809,7 +803,7 @@ const epObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
   e.target.classList.add("in");
   epObserver.unobserve(e.target);
  }
-}),{rootMargin:"0px 0px 4% 0px",threshold:.02});
+}),{rootMargin:"0px 0px 8% 0px",threshold:.01});
 document.querySelectorAll(".reveal-item").forEach(e=>epObserver.observe(e));
 
 function applyChapterTheme(c){
@@ -826,7 +820,7 @@ function revealVisibleShots(){
  const filmRect=film.getBoundingClientRect();
  reel.querySelectorAll(".reel-shot:not(.show)").forEach(shot=>{
   const r=shot.getBoundingClientRect();
-  if(r.top < filmRect.bottom + 80){
+  if(r.top < filmRect.bottom + 140){
    shot.classList.add("show");
   }
  });
@@ -834,11 +828,26 @@ function revealVisibleShots(){
 
 function triggerMainChapterImageSplitZoom(coverNum){
  clearTimeout(heroAnimTimer);
- setBgImageSrc(filmHeroBg,coverNum);
+ filmHeroBg.style.backgroundImage=`url("${photoUrl(coverNum)}")`;
  filmHeroBg.classList.remove("split-zoom-reveal");
  void filmHeroBg.offsetWidth;
  filmHeroBg.classList.add("split-zoom-reveal");
- heroAnimTimer=setTimeout(()=>filmHeroBg.classList.remove("split-zoom-reveal"),450);
+ heroAnimTimer=setTimeout(()=>filmHeroBg.classList.remove("split-zoom-reveal"),460);
+}
+
+function preloadChapterPhotos(photoList){
+ photoList.forEach(n=>{
+  const pre=new Image();
+  pre.decoding="async";
+  pre.src=photoUrl(n);
+ });
+}
+
+function preloadNextChapter(currentIndex){
+ const next=chapters[(currentIndex+1)%chapters.length];
+ if(!next)return;
+ const nextPhotos=next.coverPair?[next.cover,next.coverPair,...next.photos]:[next.cover,...next.photos];
+ preloadChapterPhotos(nextPhotos);
 }
 
 function openChapter(i){
@@ -850,6 +859,8 @@ function openChapter(i){
  current=i;
  const c=chapters[i];
  applyChapterTheme(c);
+ preloadChapterPhotos(c.photos);
+ preloadNextChapter(i);
 
  document.getElementById("filmEyebrow").textContent=c.eyebrow;
  document.getElementById("filmTitle").textContent=c.name;
@@ -864,22 +875,14 @@ function openChapter(i){
   const figure=document.createElement("figure");
   const frameClass=palette[j%palette.length];
   figure.className=`reel-shot ${frameClass}`;
-  figure.style.transitionDelay=`${Math.min(j,3)*35}ms`;
-
-  const wrap=document.createElement("div");
-  wrap.className="image-wrap";
-  const img=document.createElement("img");
-  img.alt=c.captions[j]||"A memory";
-  img.loading="eager";
-  img.decoding="async";
-  setImageSrc(img,n);
-  wrap.appendChild(img);
-
-  const figcap=document.createElement("figcaption");
-  figcap.className="reel-caption";
-  figcap.innerHTML=`<span class="count">${String(j+1).padStart(2,"0")} / ${String(c.photos.length).padStart(2,"0")}</span><span class="words">${c.captions[j]||"A moment to treasure"}</span>`;
-
-  figure.append(wrap,figcap);
+  figure.style.transitionDelay=`${Math.min(j,4)*30}ms`;
+  const prio=j<2?` fetchpriority="high"`:``;
+  figure.innerHTML=`
+   <div class="image-wrap"><img src="${photoUrl(n)}" alt="${c.captions[j]||"A memory"}" loading="eager" decoding="async"${prio}></div>
+   <figcaption class="reel-caption">
+    <span class="count">${String(j+1).padStart(2,"0")} / ${String(c.photos.length).padStart(2,"0")}</span>
+    <span class="words">${c.captions[j]||"A moment to treasure"}</span>
+   </figcaption>`;
   reel.appendChild(figure);
  });
 
@@ -889,7 +892,7 @@ function openChapter(i){
  film.scrollTop=0;
  triggerMainChapterImageSplitZoom(c.cover);
 
- revealTimer=setTimeout(()=>revealVisibleShots(),50);
+ revealTimer=setTimeout(()=>revealVisibleShots(),30);
  filmScrollHandler=()=>requestAnimationFrame(revealVisibleShots);
  film.addEventListener("scroll",filmScrollHandler,{passive:true});
 }
