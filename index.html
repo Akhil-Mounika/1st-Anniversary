@@ -69,7 +69,7 @@ img{display:block;max-width:100%}
 }
 .hero-bg{
   position:absolute;inset:-6%;z-index:-3;
-  background:url("images/78.jpg") center 20%/cover no-repeat;
+  background:url("Archives/images/78.jpg") center 20%/cover no-repeat;
   animation:heroDrift 18s var(--ease-glide) infinite alternate;
 }
 .hero:before{
@@ -719,7 +719,7 @@ chapters.forEach((c,i)=>{
  if(c.id==="before-wedding"){
   const interlude=document.createElement("figure");
   interlude.className="one-night-interlude reveal-item";
-  interlude.innerHTML=`<img src="images/51.jpg" alt="A photograph from one night away" loading="lazy" decoding="async"><figcaption>One night away</figcaption>`;
+  interlude.innerHTML=`<img src="Archives/images/51.jpg" alt="A photograph from one night away" loading="lazy" decoding="async"><figcaption>One night away</figcaption>`;
   episodes.appendChild(interlude);
  }
  const el=document.createElement("article");
@@ -730,8 +730,8 @@ chapters.forEach((c,i)=>{
  const coverCaption=coverCaptions[c.id]||"A moment to remember";
  const eagerAttr=i<2?`loading="eager"`:`loading="lazy"`;
  const visual=c.coverPair
-  ? `<div class="episode-visual episode-pair"><img src="images/${c.cover}.jpg" alt="Bride’s portrait" ${eagerAttr} decoding="async"><img src="images/${c.coverPair}.jpg" alt="Groom’s portrait" ${eagerAttr} decoding="async"><span class="episode-cover-caption">${coverCaption}</span></div>`
-  : `<div class="episode-visual"><img src="images/${c.cover}.jpg" alt="${coverCaption}" ${eagerAttr} decoding="async"><span class="episode-cover-caption">${coverCaption}</span></div>`;
+  ? `<div class="episode-visual episode-pair"><img src="Archives/images/${c.cover}.jpg" alt="Bride’s portrait" ${eagerAttr} decoding="async"><img src="Archives/images/${c.coverPair}.jpg" alt="Groom’s portrait" ${eagerAttr} decoding="async"><span class="episode-cover-caption">${coverCaption}</span></div>`
+  : `<div class="episode-visual"><img src="Archives/images/${c.cover}.jpg" alt="${coverCaption}" ${eagerAttr} decoding="async"><span class="episode-cover-caption">${coverCaption}</span></div>`;
  el.innerHTML=visual+`<div class="episode-info"><div class="episode-heading"><span class="episode-index">${String(i+1).padStart(2,"0")}</span><h3 class="episode-title">${c.name}</h3></div><span class="episode-enter" aria-hidden="true">↗</span></div>`;
  el.addEventListener("click",()=>openChapter(i));
  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openChapter(i)}});
@@ -768,7 +768,7 @@ function revealVisibleShots(){
 
 function triggerMainChapterImageSplitZoom(coverNum){
  clearTimeout(heroAnimTimer);
- filmHeroBg.style.backgroundImage=`url("images/${coverNum}.jpg")`;
+ filmHeroBg.style.backgroundImage=`url("Archives/images/${coverNum}.jpg")`;
  filmHeroBg.classList.remove("split-zoom-reveal");
  void filmHeroBg.offsetWidth;
  filmHeroBg.classList.add("split-zoom-reveal");
@@ -801,7 +801,7 @@ function openChapter(i){
   figure.style.transitionDelay=`${Math.min(j,3)*35}ms`;
   const loadMode=j<2?"eager":"lazy";
   figure.innerHTML=`
-   <div class="image-wrap"><img src="images/${n}.jpg" alt="${c.captions[j]||"A memory"}" loading="${loadMode}" decoding="async"></div>
+   <div class="image-wrap"><img src="Archives/images/${n}.jpg" alt="${c.captions[j]||"A memory"}" loading="${loadMode}" decoding="async"></div>
    <figcaption class="reel-caption">
     <span class="count">${String(j+1).padStart(2,"0")} / ${String(c.photos.length).padStart(2,"0")}</span>
     <span class="words">${c.captions[j]||"A moment to treasure"}</span>
